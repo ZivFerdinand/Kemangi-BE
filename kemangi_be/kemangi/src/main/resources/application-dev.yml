@@ -4,20 +4,20 @@ server:
 # SPRING CONF
 spring:
   application:
-    name: pavo
+    name: kemangi
   flyway:
     enabled: false
   servlet:
     multipart:
       max-file-size: 50MB
       max-request-size: 50MB
-      location: /bcapavo/bin/eap/jboss-eap-8.1
 
   datasource:
-     url: jdbc:postgresql://10.43.27.135:5515/dpavong
-     username: pavong
-     password: devpavong
-#    jndi-name: java:/ds_pavongbe
+     url: jdbc:postgresql://localhost:5432/dkemangi
+     username: postgres
+     password: 135579
      driver-class-name: org.postgresql.Driver
      initialization-mode: always
-     validation-query: SELECT 1
+     validation-query: SELECT
+     hikari:
+       connection-test-query: SELECT 1
