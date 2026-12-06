@@ -21,3 +21,8 @@ spring:
      validation-query: SELECT
      hikari:
        connection-test-query: SELECT 1
+
+app:
+  jwt:
+    secret: "bXlzZWNyZXRrZXlmb3Jqd3R0b2tlbmF1dGhlbnRpY2F0aW9uMTIzNDU2Nzg5MA=="
+    expiration-ms: 86400000

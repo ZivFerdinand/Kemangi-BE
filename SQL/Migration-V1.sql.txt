@@ -1,0 +1,138 @@
+-- 1. Tabel s_role, s_menu, dan s_role_menu
+CREATE TABLE s_role (
+    id               BIGINT PRIMARY KEY,
+    role_name        VARCHAR(100) NOT NULL,
+    role_desc        TEXT,
+
+    -- Kolom audit (dari base_table)
+    created_dt       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by       VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag    BOOLEAN DEFAULT FALSE,
+    deleted_dt       TIMESTAMP,
+    deleted_by       VARCHAR(100)
+);
+
+
+CREATE TABLE s_menu (
+    id               BIGINT PRIMARY KEY,
+    menu_name        VARCHAR(100) NOT NULL,
+
+    -- Kolom audit (dari base_table)
+    created_dt       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by       VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag    BOOLEAN DEFAULT FALSE,
+    deleted_dt       TIMESTAMP,
+    deleted_by       VARCHAR(100)
+);
+
+
+CREATE TABLE s_role_menu (
+    id               BIGINT PRIMARY KEY,
+    role_id          BIGINT NOT NULL REFERENCES s_role(id) ON DELETE CASCADE,
+    menu_id          BIGINT NOT NULL REFERENCES s_menu(id) ON DELETE CASCADE,
+
+    -- Kolom audit (dari base_table)
+    created_dt       TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by       VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag    BOOLEAN DEFAULT FALSE,
+    deleted_dt       TIMESTAMP,
+    deleted_by       VARCHAR(100),
+
+    CONSTRAINT uq_role_menu UNIQUE (role_id, menu_id)
+);
+
+-- 2. Tabel s_user
+CREATE TABLE s_user (
+    user_id         VARCHAR(100) PRIMARY KEY,
+    user_name       VARCHAR(100) NOT NULL,
+    password        VARCHAR(255) NOT NULL,
+    role_id         BIGINT,
+
+    -- Kolom audit (dari base_table)
+    created_dt      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by      VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag   BOOLEAN DEFAULT FALSE,
+    deleted_dt      TIMESTAMP,
+    deleted_by      VARCHAR(100)
+);
+
+-- 3. Tabel s_menu_item
+CREATE TABLE s_menu_item (
+    id              BIGINT PRIMARY KEY,
+    menu_item_name  VARCHAR(150) NOT NULL,
+    menu_item_price DECIMAL(12, 2) NOT NULL,
+    menu_item_desc  TEXT,
+    image_url       TEXT,
+
+    -- Kolom audit (dari base_table)
+    created_dt      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by      VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag   BOOLEAN DEFAULT FALSE,
+    deleted_dt      TIMESTAMP,
+    deleted_by      VARCHAR(100)
+);
+
+-- 4. Tabel s_order
+CREATE TABLE s_order (
+    id              BIGINT PRIMARY KEY,
+    order_dt        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    payment_method  VARCHAR(50),
+    total           DECIMAL(12, 2) NOT NULL DEFAULT 0,
+    seller_user_id  VARCHAR(100) REFERENCES s_user(user_id),
+    paywuz_id       VARCHAR(100),
+
+    -- Kolom audit (dari base_table)
+    created_dt      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by      VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag   BOOLEAN DEFAULT FALSE,
+    deleted_dt      TIMESTAMP,
+    deleted_by      VARCHAR(100)
+);
+
+-- 5. Tabel s_order_detail
+CREATE TABLE s_order_detail (
+    id              BIGINT PRIMARY KEY,
+    order_id        BIGINT NOT NULL REFERENCES s_order(id) ON DELETE CASCADE,
+    menu_item_name  VARCHAR(150) NOT NULL,
+    menu_item_qty   INT NOT NULL DEFAULT 1,
+    menu_item_price DECIMAL(12, 2) NOT NULL,
+
+    -- Kolom audit (dari base_table)
+    created_dt      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by      VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag   BOOLEAN DEFAULT FALSE,
+    deleted_dt      TIMESTAMP,
+    deleted_by      VARCHAR(100)
+);
+
+-- 6. Tabel s_audit
+CREATE TABLE s_audit (
+    id              BIGINT PRIMARY KEY,
+    user_id         VARCHAR(100) REFERENCES s_user(user_id),
+    role_id         BIGINT,
+    action_id       action_id_enum NOT NULL,
+    remark          TEXT,
+
+    -- Kolom audit (dari base_table)
+    created_dt      TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by      VARCHAR(100),
+    last_modified_dt TIMESTAMP,
+    last_modified_by VARCHAR(100),
+    deletion_flag   BOOLEAN DEFAULT FALSE,
+    deleted_dt      TIMESTAMP,
+    deleted_by      VARCHAR(100)
+);
