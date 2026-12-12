@@ -20,11 +20,11 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String userId) throws UsernameNotFoundException {
-        User user = userRepository.findByUserNameAndDeletionFlagFalse(userId).orElse(null);
+        User user = userRepository.findByUserIdAndDeletionFlagFalse(userId).orElse(null);
         if (user == null) {
             throw new UsernameNotFoundException("User Not Found: " + userId);
         }
-        String dbUsername = user.getUserName();
+        String dbUserId = user.getUserId();
         String dbPassword = user.getPassword();
         Long roleId = user.getRoleId();
 
@@ -35,7 +35,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         }
 
         return org.springframework.security.core.userdetails.User.builder()
-                .username(dbUsername)
+                .username(dbUserId)
                 .password(dbPassword)
                 .authorities(authorities)
                 .build();
